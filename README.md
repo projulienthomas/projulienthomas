@@ -34,7 +34,7 @@ Dependency update notes (September 2026):
 For detailed setup instructions, refer to the [Installation Guide](./INSTALLATION.md).
 
 ```bash
-git clone https://github.com/doncarlo5/projulienthomas.git
+git clone https://github.com/projulienthomas/projulienthomas.git
 cd projulienthomas
 nvm use
 npm ci

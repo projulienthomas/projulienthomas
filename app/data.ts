@@ -388,7 +388,7 @@ export const BLOG_POSTS: BlogPost[] = [
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     label: 'GitHub',
-    link: 'https://github.com/doncarlo5',
+    link: 'https://github.com/projulienthomas',
     showInHeader: true,
   },
   {

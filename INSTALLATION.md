@@ -10,7 +10,7 @@
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/doncarlo5/projulienthomas.git
+   git clone https://github.com/projulienthomas/projulienthomas.git
    cd projulienthomas
    ```
 
