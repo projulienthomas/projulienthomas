@@ -28,14 +28,14 @@ const sections = [
     id: 'microphone',
     title: 'Microphone',
     body: [
-      'virtualdrum does not record audio and never asks for microphone access. The audio engine it is built on includes microphone support, which is why iOS lists a microphone description for the app, but the app never turns it on.',
+      'virtualdrum does not record audio and never asks for microphone access. The audio engine it is built on includes microphone support, which is why iOS lists a microphone description for the app, but the app never turns it on. Sound is generated on your device and played through its speaker or headphones; nothing is captured or sent anywhere.',
     ],
   },
   {
     id: 'third-party',
     title: 'Third-party services',
     body: [
-      'The app does not use third-party SDKs for analytics, advertising, crash reporting, or tracking, and makes no network requests during normal use.',
+      'The app does not use third-party SDKs for analytics, advertising, crash reporting, or tracking, and makes no network requests. Updates are delivered by the App Store or Google Play, under Apple’s and Google’s own privacy policies.',
     ],
   },
   {

@@ -11,11 +11,15 @@ export const metadata: Metadata = pageMetadata({
 const faqs = [
   {
     q: 'I can’t hear anything.',
-    a: 'Turn up the volume with the side buttons and check the Master slider. virtualdrum plays even when the silent switch is on, and keeps playing in the background or with the screen locked.',
+    a: 'Turn up the volume with the side buttons and check the Master slider in the app. On iPhone, virtualdrum plays even when the silent switch is on.',
+  },
+  {
+    q: 'Does it keep playing when I lock the screen?',
+    a: 'On iPhone, yes: the drums keep playing in the background and with the screen locked. On Android, playback stops when the app leaves the screen; turn on “Keep screen awake” in Settings so the screen stays on while you play.',
   },
   {
     q: 'How do I change the tempo?',
-    a: 'Use the − and + buttons (hold to repeat), tap the BPM number to show the slider, or tap the TAP button in time with the music. Each groove has a suggested tempo, marked on the slider, and the phone vibrates when you reach it.',
+    a: 'Use the − and + buttons (hold to repeat), tap the BPM number to show the slider, or tap the TAP button in time with the music. Each groove has a suggested tempo, marked on the slider, and the phone gives a light tick when you reach it (if Haptics is on in Settings).',
   },
   {
     q: 'How do I find a groove quickly?',
@@ -27,7 +31,7 @@ const faqs = [
   },
   {
     q: 'Does the app need an internet connection?',
-    a: 'No. Everything works offline. An internet connection is only needed to download app updates from the App Store.',
+    a: 'No. Everything works offline. An internet connection is only needed to download app updates from the App Store or Google Play.',
   },
 ]
 
@@ -95,8 +99,8 @@ export default function VirtualdrumSupport() {
         </h2>
         <p className="text-muted-foreground mt-4 max-w-[42rem] leading-7 text-pretty">
           Need help, found a bug, or want a groove that isn’t there yet? Contact
-          the developer by email. When possible, include your device model, iOS
-          version, and a short description of the issue.
+          the developer by email. When possible, include your device model, iOS or
+          Android version, and a short description of the issue.
         </p>
         <address className="mt-6 not-italic">
           <p className="text-muted-foreground text-xs">Support email</p>

@@ -3,6 +3,19 @@ import Link from 'next/link'
 export const APP_NAME = 'virtualdrum'
 export const SUPPORT_EMAIL = 'contact@hero-app.org'
 
+export const APP_STORE_ID = '6840354235'
+export const ANDROID_PACKAGE = 'com.doncarlos.virtualdrum'
+export const APP_STORE_LINK = `https://apps.apple.com/app/id${APP_STORE_ID}`
+export const PLAY_STORE_LINK = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`
+
+/**
+ * Flip to true once both store listings are public: the landing page then redirects phones to
+ * their store and shows live download buttons, like /choose-your-team.
+ */
+export const STORES_LIVE = false
+
+export const OG_IMAGE_PATH = '/virtualdrum/opengraph-image'
+
 export const sectionLabelClassName =
   'text-muted-foreground font-[family-name:var(--font-geist-mono)] text-xs'
 
@@ -55,22 +68,24 @@ export function pageMetadata({
     openGraph: {
       type: 'website' as const,
       url: path,
+      siteName: APP_NAME,
       title,
       description,
       images: [
         {
-          url: '/virtualdrum.png',
-          width: 1024,
-          height: 1024,
-          alt: 'virtualdrum app icon, a red drum kit',
+          url: OG_IMAGE_PATH,
+          width: 1200,
+          height: 630,
+          type: 'image/png',
+          alt: 'virtualdrum — a drum machine to play along with, free on iPhone and Android',
         },
       ],
     },
     twitter: {
-      card: 'summary' as const,
+      card: 'summary_large_image' as const,
       title,
       description,
-      images: ['/virtualdrum.png'],
+      images: [OG_IMAGE_PATH],
     },
   }
 }
