@@ -71,7 +71,7 @@ export default async function OpenGraphImage() {
           />
           <span style={{ display: 'flex', fontSize: 30, fontWeight: 700, marginLeft: 20 }}>
             <span>virtual</span>
-            <span style={{ color: '#B1EF4A' }}>drum</span>
+            <span style={{ color: '#0485F7' }}>drum</span>
           </span>
         </div>
 
@@ -104,9 +104,9 @@ export default async function OpenGraphImage() {
         <div style={{ alignItems: 'center', display: 'flex' }}>
           <span
             style={{
-              background: '#B1EF4A',
+              background: '#0485F7',
               borderRadius: 999,
-              color: '#080B10',
+              color: '#FFFFFF',
               fontSize: 21,
               fontWeight: 700,
               padding: '13px 22px',
