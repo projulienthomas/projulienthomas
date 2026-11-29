@@ -25,6 +25,14 @@ const routes = [
   },
   { path: '/choose-your-team', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/jt-company', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/virtualdrum', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/virtualdrum/support', changeFrequency: 'monthly', priority: 0.4 },
+  {
+    path: '/virtualdrum/privacy-policy',
+    changeFrequency: 'yearly',
+    priority: 0.3,
+  },
+  { path: '/virtualdrum/licenses', changeFrequency: 'yearly', priority: 0.2 },
   {
     path: '/choose-your-team/privacy-policy',
     changeFrequency: 'yearly',
