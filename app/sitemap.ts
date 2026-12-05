@@ -33,6 +33,14 @@ const routes = [
     priority: 0.3,
   },
   { path: '/virtualdrum/licenses', changeFrequency: 'yearly', priority: 0.2 },
+  { path: '/chordsheet', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/chordsheet/support', changeFrequency: 'monthly', priority: 0.4 },
+  {
+    path: '/chordsheet/privacy-policy',
+    changeFrequency: 'yearly',
+    priority: 0.3,
+  },
+  { path: '/chordsheet/licenses', changeFrequency: 'yearly', priority: 0.2 },
   {
     path: '/choose-your-team/privacy-policy',
     changeFrequency: 'yearly',
