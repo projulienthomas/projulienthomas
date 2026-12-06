@@ -11,7 +11,7 @@ export const APP_STORE_LINK = `https://apps.apple.com/app/id${APP_STORE_ID}`
  * Flip to true once the App Store listing is public: the landing page then redirects iPhones to
  * the store and shows a live download button, like /virtualdrum.
  */
-export const STORES_LIVE = false
+export const STORES_LIVE = true
 
 export const OG_IMAGE_PATH = '/chordsheet/opengraph-image'
 
