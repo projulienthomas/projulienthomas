@@ -9,10 +9,41 @@ export const APP_STORE_LINK = `https://apps.apple.com/app/id${APP_STORE_ID}`
 export const PLAY_STORE_LINK = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`
 
 /**
- * Flip to true once both store listings are public: the landing page then redirects phones to
- * their store and shows live download buttons, like /choose-your-team.
+ * Each flag flips to true once that store's listing is public: the landing page and
+ * /virtualdrum/download then send that platform's phones to the store, and the button goes live.
+ * Google Play stays off until the closed test ends and production access is granted.
  */
-export const STORES_LIVE = false
+export const APP_STORE_LIVE = true
+export const PLAY_STORE_LIVE = false
+
+/** Where the app can be installed today, for copy that names the platforms. */
+export const AVAILABILITY = PLAY_STORE_LIVE
+  ? 'iPhone and Android'
+  : 'iPhone, with Android coming soon'
+export const AVAILABILITY_FR = PLAY_STORE_LIVE
+  ? 'iPhone et Android'
+  : 'iPhone, bientôt sur Android'
+
+/** Store to send a phone to. Null on desktop, or when that phone's store listing is not public. */
+export function getStoreLink(userAgent: string | null) {
+  if (!userAgent) {
+    return null
+  }
+
+  if (/android/i.test(userAgent)) {
+    return PLAY_STORE_LIVE ? PLAY_STORE_LINK : null
+  }
+
+  // iPadOS reports itself as a Mac: "Macintosh … Mobile".
+  if (
+    /(iphone|ipad|ipod)/i.test(userAgent) ||
+    /macintosh.*mobile/i.test(userAgent)
+  ) {
+    return APP_STORE_LIVE ? APP_STORE_LINK : null
+  }
+
+  return null
+}
 
 export const OG_IMAGE_PATH = '/virtualdrum/opengraph-image'
 
@@ -77,7 +108,7 @@ export function pageMetadata({
           width: 1200,
           height: 630,
           type: 'image/png',
-          alt: 'virtualdrum — a drum machine to play along with, free on iPhone and Android',
+          alt: `virtualdrum — a drum machine to play along with, free on ${AVAILABILITY}`,
         },
       ],
     },

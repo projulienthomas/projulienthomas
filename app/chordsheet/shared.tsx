@@ -13,6 +13,23 @@ export const APP_STORE_LINK = `https://apps.apple.com/app/id${APP_STORE_ID}`
  */
 export const STORES_LIVE = true
 
+/** App Store link for an iPhone or iPad. Null on other devices, or while the listing is not public. */
+export function getStoreLink(userAgent: string | null) {
+  if (!userAgent || !STORES_LIVE) {
+    return null
+  }
+
+  // iPadOS reports itself as a Mac: "Macintosh … Mobile".
+  if (
+    /(iphone|ipad|ipod)/i.test(userAgent) ||
+    /macintosh.*mobile/i.test(userAgent)
+  ) {
+    return APP_STORE_LINK
+  }
+
+  return null
+}
+
 export const OG_IMAGE_PATH = '/chordsheet/opengraph-image'
 
 export const sectionLabelClassName =

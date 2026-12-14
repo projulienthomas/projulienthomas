@@ -6,13 +6,19 @@ import {
   APP_NAME,
   APP_STORE_ID,
   APP_STORE_LINK,
+  APP_STORE_LIVE,
+  AVAILABILITY,
   PLAY_STORE_LINK,
-  STORES_LIVE,
+  PLAY_STORE_LIVE,
   pageMetadata,
 } from './shared'
 
-const description =
-  'A drum machine to play along with: real acoustic drum sounds, 38 grooves in 9 styles plus a metronome, tap tempo, count-in and fills. Free on iPhone and Android — offline, no ads, no account.'
+const description = `A drum machine to play along with: real acoustic drum sounds, 38 grooves in 9 styles plus a metronome, tap tempo, count-in and fills. Free on ${AVAILABILITY} — offline, no ads, no account.`
+
+const liveStoreLinks = [
+  ...(APP_STORE_LIVE ? [APP_STORE_LINK] : []),
+  ...(PLAY_STORE_LIVE ? [PLAY_STORE_LINK] : []),
+]
 const path = '/virtualdrum'
 
 const meta = pageMetadata({
@@ -45,20 +51,26 @@ export const metadata: Metadata = {
     locale: 'en_US',
     alternateLocale: ['fr_FR'],
   },
-  // Smart banners and app links only make sense once the listings are public.
-  other: STORES_LIVE
-    ? {
-        'apple-itunes-app': `app-id=${APP_STORE_ID}`,
-        'google-play-app': `app-id=${ANDROID_PACKAGE}`,
-        'al:ios:url': 'virtualdrum://',
-        'al:ios:app_store_id': APP_STORE_ID,
-        'al:ios:app_name': APP_NAME,
-        'al:android:url': 'virtualdrum://',
-        'al:android:package': ANDROID_PACKAGE,
-        'al:android:app_name': APP_NAME,
-        'al:web:should_fallback': 'true',
-      }
-    : {},
+  // Smart banners and app links only make sense for a store whose listing is public.
+  other: {
+    ...(APP_STORE_LIVE
+      ? {
+          'apple-itunes-app': `app-id=${APP_STORE_ID}`,
+          'al:ios:url': 'virtualdrum://',
+          'al:ios:app_store_id': APP_STORE_ID,
+          'al:ios:app_name': APP_NAME,
+        }
+      : {}),
+    ...(PLAY_STORE_LIVE
+      ? {
+          'google-play-app': `app-id=${ANDROID_PACKAGE}`,
+          'al:android:url': 'virtualdrum://',
+          'al:android:package': ANDROID_PACKAGE,
+          'al:android:app_name': APP_NAME,
+        }
+      : {}),
+    ...(liveStoreLinks.length > 0 ? { 'al:web:should_fallback': 'true' } : {}),
+  },
 }
 
 const softwareApplicationSchema = {
@@ -67,7 +79,7 @@ const softwareApplicationSchema = {
   name: APP_NAME,
   applicationCategory: 'MultimediaApplication',
   applicationSubCategory: 'Music',
-  operatingSystem: 'iOS, Android',
+  operatingSystem: PLAY_STORE_LIVE ? 'iOS, Android' : 'iOS',
   description,
   url: `${WEBSITE_URL}${path}`,
   offers: {
@@ -75,11 +87,8 @@ const softwareApplicationSchema = {
     price: '0',
     priceCurrency: 'EUR',
   },
-  ...(STORES_LIVE
-    ? {
-        downloadUrl: [APP_STORE_LINK, PLAY_STORE_LINK],
-        installUrl: [APP_STORE_LINK, PLAY_STORE_LINK],
-      }
+  ...(liveStoreLinks.length > 0
+    ? { downloadUrl: liveStoreLinks, installUrl: liveStoreLinks }
     : {}),
   author: {
     '@type': 'Person',
@@ -115,7 +124,7 @@ const faqSchema = {
       name: 'Is virtualdrum free?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. The app is free on iPhone and Android, with no ads, no account and no tracking.',
+        text: `Yes. The app is free on ${AVAILABILITY}, with no ads, no account and no tracking.`,
       },
     },
     {

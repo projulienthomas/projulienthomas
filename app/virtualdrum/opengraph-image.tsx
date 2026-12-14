@@ -1,9 +1,9 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { ImageResponse } from 'next/og'
+import { AVAILABILITY, PLAY_STORE_LIVE } from './shared'
 
-export const alt =
-  'virtualdrum — a drum machine to play along with, free on iPhone and Android'
+export const alt = `virtualdrum — a drum machine to play along with, free on ${AVAILABILITY}`
 export const size = {
   width: 1200,
   height: 630,
@@ -69,7 +69,14 @@ export default async function OpenGraphImage() {
             style={{ borderRadius: 18 }}
             width={72}
           />
-          <span style={{ display: 'flex', fontSize: 30, fontWeight: 700, marginLeft: 20 }}>
+          <span
+            style={{
+              display: 'flex',
+              fontSize: 30,
+              fontWeight: 700,
+              marginLeft: 20,
+            }}
+          >
             <span>virtual</span>
             <span style={{ color: '#0485F7' }}>drum</span>
           </span>
@@ -112,7 +119,7 @@ export default async function OpenGraphImage() {
               padding: '13px 22px',
             }}
           >
-            Free on iOS and Android
+            {PLAY_STORE_LIVE ? 'Free on iOS and Android' : 'Free on iPhone'}
           </span>
           <span style={{ color: '#7D8590', fontSize: 19, marginLeft: 20 }}>
             No ads · Offline

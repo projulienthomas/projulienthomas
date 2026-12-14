@@ -5,32 +5,16 @@ import type { SimpleIcon } from 'simple-icons'
 import { siApple, siGoogleplay } from 'simple-icons'
 import {
   APP_STORE_LINK,
+  APP_STORE_LIVE,
+  AVAILABILITY,
+  AVAILABILITY_FR,
+  getStoreLink,
   PLAY_STORE_LINK,
-  STORES_LIVE,
+  PLAY_STORE_LIVE,
   sectionLabelClassName,
   VirtualdrumNav,
 } from './shared'
 import icon from './icon.png'
-
-function getStoreLink(userAgent: string | null) {
-  if (!userAgent) {
-    return null
-  }
-
-  if (/android/i.test(userAgent)) {
-    return PLAY_STORE_LINK
-  }
-
-  if (/(iphone|ipad|ipod)/i.test(userAgent)) {
-    return APP_STORE_LINK
-  }
-
-  if (/macintosh.*mobile/i.test(userAgent)) {
-    return APP_STORE_LINK
-  }
-
-  return null
-}
 
 function StoreIcon({ icon }: { icon: SimpleIcon }) {
   return (
@@ -48,48 +32,68 @@ function StoreIcon({ icon }: { icon: SimpleIcon }) {
 const storeLinkClassName =
   'inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:w-auto'
 
-function StoreButtons({ short = false }: { short?: boolean }) {
-  if (!STORES_LIVE) {
+function StoreButton({
+  href,
+  live,
+  icon,
+  label,
+  primary = false,
+}: {
+  href: string
+  live: boolean
+  icon: SimpleIcon
+  label: string
+  primary?: boolean
+}) {
+  if (!live) {
     return (
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <span
-          aria-disabled="true"
-          className={`${storeLinkClassName} border-border text-muted-foreground border`}
-        >
-          <StoreIcon icon={siApple} />
-          App Store · coming soon
-        </span>
-        <span
-          aria-disabled="true"
-          className={`${storeLinkClassName} border-border text-muted-foreground border`}
-        >
-          <StoreIcon icon={siGoogleplay} />
-          Google Play · coming soon
-        </span>
-      </div>
+      <span
+        aria-disabled="true"
+        className={`${storeLinkClassName} border-border text-muted-foreground border`}
+      >
+        <StoreIcon icon={icon} />
+        {label} · coming soon
+      </span>
     )
   }
 
   return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={
+        primary
+          ? `${storeLinkClassName} bg-foreground text-background hover:bg-foreground/85`
+          : `${storeLinkClassName} border-border text-foreground hover:bg-muted border`
+      }
+    >
+      <StoreIcon icon={icon} />
+      {label}
+    </a>
+  )
+}
+
+function StoreButtons({ short = false }: { short?: boolean }) {
+  return (
     <div className="flex flex-col gap-3 sm:flex-row">
-      <a
+      <StoreButton
         href={APP_STORE_LINK}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${storeLinkClassName} bg-foreground text-background hover:bg-foreground/85`}
-      >
-        <StoreIcon icon={siApple} />
-        {short ? 'App Store' : 'Download on the App Store'}
-      </a>
-      <a
+        live={APP_STORE_LIVE}
+        icon={siApple}
+        label={
+          short || !APP_STORE_LIVE ? 'App Store' : 'Download on the App Store'
+        }
+        primary
+      />
+      <StoreButton
         href={PLAY_STORE_LINK}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${storeLinkClassName} border-border text-foreground hover:bg-muted border`}
-      >
-        <StoreIcon icon={siGoogleplay} />
-        {short ? 'Google Play' : 'Get it on Google Play'}
-      </a>
+        live={PLAY_STORE_LIVE}
+        icon={siGoogleplay}
+        label={
+          short || !PLAY_STORE_LIVE ? 'Google Play' : 'Get it on Google Play'
+        }
+      />
     </div>
   )
 }
@@ -148,7 +152,7 @@ const useCases = [
 const faqs = [
   {
     q: 'Is it free?',
-    a: 'Yes — free on iPhone and Android, with no ads, no account and no tracking.',
+    a: `Yes — free on ${AVAILABILITY}, with no ads, no account and no tracking.`,
   },
   {
     q: 'Does it work offline?',
@@ -169,13 +173,11 @@ const faqs = [
 ]
 
 export default async function VirtualdrumLanding() {
-  if (STORES_LIVE) {
-    const requestHeaders = await headers()
-    const storeLink = getStoreLink(requestHeaders.get('user-agent'))
+  const requestHeaders = await headers()
+  const storeLink = getStoreLink(requestHeaders.get('user-agent'))
 
-    if (storeLink) {
-      redirect(storeLink)
-    }
+  if (storeLink) {
+    redirect(storeLink)
   }
 
   return (
@@ -190,7 +192,7 @@ export default async function VirtualdrumLanding() {
           priority
         />
         <p className={`${sectionLabelClassName} mt-8`}>
-          Mobile app · iOS and Android
+          Mobile app · {AVAILABILITY}
         </p>
         <h1 className="mt-5 max-w-[44rem] text-4xl leading-[1.02] font-medium tracking-[-0.05em] text-balance sm:text-6xl">
           virtualdrum
@@ -202,7 +204,7 @@ export default async function VirtualdrumLanding() {
         </p>
         <p className="text-muted-foreground mt-4 max-w-[38rem] text-base leading-7 text-pretty">
           Une boîte à rythmes avec de vrais sons de batterie pour travailler la
-          guitare. Gratuite sur iPhone et Android.
+          guitare. Gratuite sur {AVAILABILITY_FR}.
         </p>
       </header>
 
@@ -314,8 +316,8 @@ export default async function VirtualdrumLanding() {
           Pick up your guitar. Press play.
         </h2>
         <p className="text-muted-foreground mt-4 mb-6 max-w-[34rem] text-sm leading-6">
-          Download virtualdrum and practice with a drummer that never gets
-          tired of your favorite riff.
+          Download virtualdrum and practice with a drummer that never gets tired
+          of your favorite riff.
         </p>
         <StoreButtons short />
       </section>

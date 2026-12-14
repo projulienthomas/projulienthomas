@@ -6,26 +6,11 @@ import { siApple } from 'simple-icons'
 import {
   APP_STORE_LINK,
   ChordsheetNav,
+  getStoreLink,
   STORES_LIVE,
   sectionLabelClassName,
 } from './shared'
 import icon from './icon.png'
-
-function getStoreLink(userAgent: string | null) {
-  if (!userAgent) {
-    return null
-  }
-
-  if (/(iphone|ipad|ipod)/i.test(userAgent)) {
-    return APP_STORE_LINK
-  }
-
-  if (/macintosh.*mobile/i.test(userAgent)) {
-    return APP_STORE_LINK
-  }
-
-  return null
-}
 
 function AppleIcon() {
   return (
@@ -152,13 +137,11 @@ const faqs = [
 ]
 
 export default async function ChordsheetLanding() {
-  if (STORES_LIVE) {
-    const requestHeaders = await headers()
-    const storeLink = getStoreLink(requestHeaders.get('user-agent'))
+  const requestHeaders = await headers()
+  const storeLink = getStoreLink(requestHeaders.get('user-agent'))
 
-    if (storeLink) {
-      redirect(storeLink)
-    }
+  if (storeLink) {
+    redirect(storeLink)
   }
 
   return (
