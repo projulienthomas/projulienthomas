@@ -40,7 +40,7 @@ const sheet: Array<Array<{ chord?: string; text: string }>> = [
 
 export default async function OpenGraphImage() {
   const icon = await readFile(
-    path.join(process.cwd(), 'app', 'chordsheet', 'icon.png'),
+    path.join(process.cwd(), 'app', '(site)', 'chordsheet', 'icon.png'),
   )
   const iconSource = `data:image/png;base64,${icon.toString('base64')}`
 

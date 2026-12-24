@@ -1,17 +1,29 @@
 import Link from 'next/link'
 import { EMAIL, SOCIAL_LINKS } from './data'
+import type { Locale } from '@/lib/locale'
 
-export function Header() {
+const labels = {
+  en: { home: 'Julien Thomas, home', nav: 'Primary navigation', work: 'Work' },
+  fr: {
+    home: 'Julien Thomas, accueil',
+    nav: 'Navigation principale',
+    work: 'Projets',
+  },
+}
+
+export function Header({ lang }: { lang: Locale }) {
+  const label = labels[lang]
+
   return (
     <header className="site-header editorial-grid">
       <div className="site-identity">
-        <Link href="/" aria-label="Julien Thomas, home">
+        <Link href="/" aria-label={label.home}>
           Julien Thomas
         </Link>
         <span aria-hidden="true">2018—2026</span>
       </div>
 
-      <nav className="site-links" aria-label="Primary navigation">
+      <nav className="site-links" aria-label={label.nav}>
         <a href={`mailto:${EMAIL}`}>Email</a>
         {SOCIAL_LINKS.filter((social) => social.showInHeader).map((social) => (
           <a
@@ -26,7 +38,7 @@ export function Header() {
       </nav>
 
       <Link className="site-work-link" href="/#work">
-        Work
+        {label.work}
       </Link>
     </header>
   )
