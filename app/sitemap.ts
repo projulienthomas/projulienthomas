@@ -1,7 +1,13 @@
 import type { MetadataRoute } from 'next'
 import { WEBSITE_URL } from '@/lib/constants'
+import { languageAlternates, productPaths } from './choose-your-team/shared'
 
-const routes = [
+const routes: Array<{
+  path: string
+  changeFrequency: NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>
+  priority: number
+  languages?: Record<string, string>
+}> = [
   { path: '/', changeFrequency: 'monthly', priority: 1 },
   {
     path: '/blog/handle-sanity-content-with-a-nextjs-website-ssr',
@@ -23,7 +29,18 @@ const routes = [
     changeFrequency: 'yearly',
     priority: 0.6,
   },
-  { path: '/choose-your-team', changeFrequency: 'weekly', priority: 0.9 },
+  {
+    path: productPaths.fr,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+    languages: languageAlternates,
+  },
+  {
+    path: productPaths.en,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+    languages: languageAlternates,
+  },
   { path: '/jt-company', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/virtualdrum', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/virtualdrum/support', changeFrequency: 'monthly', priority: 0.4 },
@@ -51,16 +68,24 @@ const routes = [
     changeFrequency: 'monthly',
     priority: 0.4,
   },
-] satisfies Array<{
-  path: string
-  changeFrequency: NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>
-  priority: number
-}>
+]
+
+const absoluteUrl = (path: string) => new URL(path, WEBSITE_URL).toString()
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map(({ path, changeFrequency, priority }) => ({
-    url: new URL(path, WEBSITE_URL).toString(),
+  return routes.map(({ path, changeFrequency, priority, languages }) => ({
+    url: absoluteUrl(path),
     changeFrequency,
     priority,
+    ...(languages && {
+      alternates: {
+        languages: Object.fromEntries(
+          Object.entries(languages).map(([lang, url]) => [
+            lang,
+            absoluteUrl(url),
+          ]),
+        ),
+      },
+    }),
   }))
 }

@@ -199,7 +199,7 @@ export const PROJECTS: Project[] = [
   {
     name: 'Choose Your Team',
     description: 'Splits a group into teams with one touch.',
-    link: '/choose-your-team',
+    link: '/choose-your-team/en',
     image: '/choose-your-team.png',
     imageAlt: 'Choose Your Team mobile app assigning players to colored teams',
     id: 'project5',
@@ -213,6 +213,7 @@ export const PROJECTS: Project[] = [
     longDescription: [
       'Choose Your Team turns the moment before a game into a shared interaction. Pick the number of teams, place your fingers on the screen, and let the app split the group at random.',
       'Built for board games, casual sports, and evenings with friends, the app supports up to ten players. Colors, numbers, and shapes make teams easy to recognise, with no names to enter or account to create.',
+      'Once the teams are drawn, a built-in counter keeps the score. Finished games go into a history with a leaderboard, and a QR code passes a game to another phone.',
     ],
     mediaLayout: 'mobile',
     media: [

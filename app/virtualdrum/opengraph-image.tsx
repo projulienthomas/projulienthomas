@@ -12,7 +12,9 @@ export const contentType = 'image/png'
 
 export default async function OpenGraphImage() {
   const [icon, hero] = await Promise.all([
-    readFile(path.join(process.cwd(), 'app', 'virtualdrum', 'icon.png')),
+    readFile(
+      path.join(process.cwd(), 'app', '(site)', 'virtualdrum', 'icon.png'),
+    ),
     readFile(path.join(process.cwd(), 'public', 'virtualdrum', 'hero.jpg')),
   ])
   const iconSource = `data:image/png;base64,${icon.toString('base64')}`

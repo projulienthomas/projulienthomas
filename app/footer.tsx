@@ -1,6 +1,7 @@
 import { EMAIL, SOCIAL_LINKS } from './data'
+import type { Locale } from '@/lib/locale'
 
-export function Footer() {
+export function Footer({ lang }: { lang: Locale }) {
   return (
     <footer className="site-footer editorial-grid">
       <p>© {new Date().getFullYear()} Julien Thomas</p>
@@ -17,7 +18,9 @@ export function Footer() {
           </a>
         ))}
       </div>
-      <p className="footer-place">Barcelona, Spain</p>
+      <p className="footer-place">
+        {lang === 'fr' ? 'Barcelone, Espagne' : 'Barcelona, Spain'}
+      </p>
     </footer>
   )
 }
