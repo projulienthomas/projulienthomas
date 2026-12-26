@@ -16,7 +16,7 @@ export const APP_STORE_LINK = `https://apps.apple.com/app/id${APP_STORE_ID}`
  * page and /2-player-games/download then send iPhones to the store and the download button goes
  * live, like /chordsheet.
  *
- * icon.png in this folder is a copy of the app's assets/images/icon.png (1024 px): copy it again
+ * app/(site)/2-player-games/icon.png is a copy of the app's assets/images/icon.png (1024 px): copy it again
  * over this one when the app icon changes.
  */
 export const STORES_LIVE = false

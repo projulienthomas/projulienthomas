@@ -12,7 +12,7 @@ import {
   STORES_LIVE,
   sectionLabelClassName,
   TwoPlayerGamesNav,
-} from './shared'
+} from '../../2-player-games/shared'
 import icon from './icon.png'
 
 function AppleIcon() {

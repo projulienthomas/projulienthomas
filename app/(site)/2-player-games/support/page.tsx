@@ -5,7 +5,7 @@ import {
   pageMetadata,
   SUPPORT_EMAIL,
   TwoPlayerGamesNav,
-} from '../shared'
+} from '../../../2-player-games/shared'
 
 export const metadata: Metadata = pageMetadata({
   title: `${APP_NAME} Support`,

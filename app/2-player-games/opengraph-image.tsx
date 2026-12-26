@@ -27,7 +27,7 @@ const HUD_HEIGHT = 64
 
 export default async function OpenGraphImage() {
   const icon = await readFile(
-    path.join(process.cwd(), 'app', '2-player-games', 'icon.png'),
+    path.join(process.cwd(), 'app', '(site)', '2-player-games', 'icon.png'),
   )
   const iconSource = `data:image/png;base64,${icon.toString('base64')}`
 

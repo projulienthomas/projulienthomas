@@ -10,7 +10,7 @@ import {
   GAME_COUNT,
   STORES_LIVE,
   pageMetadata,
-} from './shared'
+} from '../../2-player-games/shared'
 
 const description = `${GAME_COUNT} mini-games for two players on one iPhone: lay the phone flat between you and play face to face, one at each end. Air hockey, pool, chess, checkers, ping-pong, tap battles and many more — offline, no ads, no account.`
 const path = '/2-player-games'
