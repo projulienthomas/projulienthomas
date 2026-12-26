@@ -58,6 +58,17 @@ const routes: Array<{
     priority: 0.3,
   },
   { path: '/chordsheet/licenses', changeFrequency: 'yearly', priority: 0.2 },
+  { path: '/2-player-games', changeFrequency: 'monthly', priority: 0.8 },
+  {
+    path: '/2-player-games/support',
+    changeFrequency: 'monthly',
+    priority: 0.4,
+  },
+  {
+    path: '/2-player-games/privacy-policy',
+    changeFrequency: 'yearly',
+    priority: 0.3,
+  },
   {
     path: '/choose-your-team/privacy-policy',
     changeFrequency: 'yearly',

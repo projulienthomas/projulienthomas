@@ -238,6 +238,15 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    name: '2 Player Games',
+    description:
+      '184 mini-games for two, face to face on one iPhone. Offline, no ads.',
+    link: '/2-player-games',
+    id: 'project10',
+    category: 'personal',
+    platform: ['Expo', 'iOS'],
+  },
+  {
     name: 'Cercle des Langues',
     description:
       'Language-learning platform pairing students with live classes.',
