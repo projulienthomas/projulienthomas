@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: 'How do I pause or quit a match?',
-    a: 'Hold the “Hold” control at your end of the screen. Either player can do it from their own side.',
+    a: 'Hold the pause control at your end of the screen for about half a second: the menu opens as soon as the hold completes. From there you can resume, restart, read the rules or quit. Each player has one pause per match. Once yours is used, the control says “Exit”: tap it, hold “Quit?” until it says “Lift”, then lift your finger.',
   },
   {
     q: 'How do I reset the scores?',
@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     q: 'What happens to my scores if I delete the app?',
-    a: 'Player names, scores, history, favorites and tournament progress are stored only on your iPhone, so deleting the app deletes them.',
+    a: 'Player names, scores, history, favorites and tournament progress are stored on your iPhone. Deleting the app deletes them from it. An iPhone backup may still contain a copy.',
   },
 ]
 

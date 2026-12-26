@@ -12,7 +12,7 @@ import {
   pageMetadata,
 } from '../../2-player-games/shared'
 
-const description = `${GAME_COUNT} mini-games for two players on one iPhone: lay the phone flat between you and play face to face, one at each end. Air hockey, pool, chess, checkers, ping-pong, tap battles and many more — offline, no ads, no account.`
+const description = `${GAME_COUNT} mini-games for two players on one iPhone: lay the phone flat between you and play face to face, one at each end. Air hockey, pool, chess, checkers, table tennis, tap battles and many more — offline, no ads, no account.`
 const path = '/2-player-games'
 
 const meta = pageMetadata({
@@ -74,10 +74,10 @@ const softwareApplicationSchema = {
     url: WEBSITE_URL,
   },
   featureList: [
-    `${GAME_COUNT} original mini-games for two players on one iPhone`,
+    `${GAME_COUNT} mini-games for two players on one iPhone`,
     'One player at each end of the phone, each with their own score and controls',
     'Physics, reflex, movement, combat, sports, strategy, puzzle and party games',
-    'Quick matches of one to a few minutes',
+    'Quick matches, most of them a minute or two',
     'Tournaments over several games',
     'Session scores, match history and favorites',
     'Works fully offline, no ads, no in-app purchases, no tracking',

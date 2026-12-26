@@ -78,8 +78,8 @@ const steps = [
 
 const features = [
   {
-    title: `${GAME_COUNT} original mini-games`,
-    body: 'Air hockey, pool, chess, checkers, ping-pong, tap battles, memory and many more, all made for two players on one screen.',
+    title: `${GAME_COUNT} mini-games`,
+    body: 'Air hockey, pool, chess, checkers, table tennis, tap battles, pairs and many more, all made for two players on one screen.',
   },
   {
     title: 'Made for face to face',
@@ -87,11 +87,11 @@ const features = [
   },
   {
     title: 'Quick matches',
-    body: 'A match lasts from one to a few minutes: easy to start, easy to ask for a rematch.',
+    body: 'Most matches last a minute or two: easy to start, easy to ask for a rematch.',
   },
   {
     title: 'Tournaments',
-    body: 'Chain several games in a row and let the tournament decide who wins the evening.',
+    body: 'Play a best of 3, 5 or 7 across different games and let the tournament decide who wins the evening.',
   },
   {
     title: 'Scores that follow the session',
@@ -137,7 +137,7 @@ const faqs = [
   },
   {
     q: 'Une version française ?',
-    a: `Sur l’App Store en français, l’application s’appelle « ${APP_STORE_NAME_FR} ». Les parties se jouent à deux, face à face, sur un seul iPhone posé à plat, sans connexion et sans publicité.`,
+    a: `Sur l’App Store en français, l’application s’appelle « ${APP_STORE_NAME_FR} ». L’interface et les noms des jeux sont en anglais. Les parties se jouent à deux, face à face, sur un seul iPhone posé à plat, sans connexion et sans publicité.`,
   },
 ]
 
@@ -286,7 +286,7 @@ export default async function TwoPlayerGamesLanding() {
         <p className="text-muted-foreground mt-4 mb-6 max-w-[34rem] text-sm leading-6">
           {STORES_LIVE
             ? `Download ${APP_NAME} and settle it across the table, one mini-game at a time.`
-            : `${APP_NAME} is in beta testing and will be on the App Store soon.`}
+            : `${APP_NAME} is coming to the App Store.`}
         </p>
         <StoreButton short />
       </section>

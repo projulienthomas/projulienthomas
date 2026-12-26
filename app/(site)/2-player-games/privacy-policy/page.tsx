@@ -26,14 +26,14 @@ const sections = [
     title: 'Data stored on your device',
     body: [
       'To work the way you left it, the app saves the following on your device only: player names, settings, favorites, recently played games, session scores, match history and tournament progress, as well as which games and instructions you have opened and how often each game was played.',
-      'This information never leaves your device. “Reset session” in Settings clears the wins, draws, streaks and match history. Deleting the app removes everything.',
+      'The app never sends this information anywhere. If you back up your iPhone, the backup may include it. “Reset session” in Settings clears the wins, draws, streaks and match history. Deleting the app removes everything.',
     ],
   },
   {
     id: 'microphone',
     title: 'Sound and microphone',
     body: [
-      `${APP_NAME} plays sounds and music. It never uses the microphone and never records audio. The sound library it is built on includes recording features, which is why iOS lists a microphone description for the app, but the app never turns them on and the microphone permission is never requested.`,
+      `${APP_NAME} plays sounds and music. It never uses the microphone and never records audio. The sound library it is built on includes recording features, which is why the app includes a microphone description for the app, but the app never turns them on and the microphone permission is never requested.`,
     ],
   },
   {
