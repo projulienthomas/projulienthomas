@@ -1,0 +1,140 @@
+:root {
+  color-scheme: light dark;
+  --papier: #faf4e6;
+  --encre: #1e1915;
+  --note: #5f5448;
+  --rubrique: #a3231d;
+  --filet: #d9cdb6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papier: #1a1512;
+    --encre: #f1e8d8;
+    --note: #c3b6a3;
+    --rubrique: #f0897a;
+    --filet: #4d4138;
+  }
+}
+
+body {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.5rem 6% 3rem;
+  color: var(--encre);
+  background: var(--papier);
+  font: clamp(1.125rem, 1rem + 0.4vw, 1.25rem)/1.55
+    "EB Garamond", Garamond, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--rubrique);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+
+a:focus-visible {
+  outline: 2px solid;
+  outline-offset: 4px;
+}
+
+header, footer, h1, .date, .accueil { text-align: center; }
+
+header, .ornement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+}
+
+header::before, header::after, .ornement::before, .ornement::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--filet);
+}
+
+header a, footer a, nav a {
+  display: inline-block;
+  padding: 0.5em 0;
+}
+
+header a, h1, h2, h3 {
+  font-weight: normal;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.035em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+header a { font-size: 1.2em; }
+
+h1 {
+  margin: 1.25em auto 1em;
+  font-size: clamp(1.85rem, 1.4rem + 2vw, 2.5rem);
+}
+
+.date {
+  margin: -1.4em 0 2em;
+  color: var(--note);
+  font-size: 0.95em;
+  font-style: italic;
+}
+
+h2 {
+  margin: 1.65em 0 0.55em;
+  font-size: 1.45em;
+}
+
+h3 {
+  margin: 1.3em 0 0.4em;
+  font-size: 1.18em;
+  letter-spacing: 0.015em;
+}
+
+h2 + h3 { margin-top: 0.85em; }
+p, ul { margin: 0 0 0.85em; }
+ul { padding-left: 1.25em; }
+li + li { margin-top: 0.4em; }
+
+footer {
+  margin-top: 2.5em;
+  padding-top: 1em;
+  border-top: 1px solid var(--filet);
+}
+
+.accueil {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+
+.ornement {
+  color: var(--note);
+  font-size: 1.5em;
+}
+
+.accueil h1 {
+  margin: 0.4em 0 0.25em;
+  font-size: clamp(3.4rem, 10vw, 4.75rem);
+  letter-spacing: 0.06em;
+}
+
+.accueil p {
+  max-width: 23rem;
+  margin: 0 auto 1.65em;
+  font-size: 1.15em;
+  font-style: italic;
+  text-wrap: balance;
+}
+
+nav {
+  display: grid;
+  justify-items: center;
+  border-block: 1px solid var(--filet);
+  padding-block: 0.65em;
+}
