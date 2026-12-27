@@ -37,9 +37,10 @@ export function Header({ lang }: { lang: Locale }) {
         ))}
       </nav>
 
-      <Link className="site-work-link" href="/#work">
-        {label.work}
-      </Link>
+      <div className="site-work-link">
+        <Link href="/apps">Apps</Link>
+        <Link href="/#work">{label.work}</Link>
+      </div>
     </header>
   )
 }

@@ -42,6 +42,7 @@ const routes: Array<{
     languages: languageAlternates,
   },
   { path: '/jt-company', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/apps', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/virtualdrum', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/virtualdrum/support', changeFrequency: 'monthly', priority: 0.4 },
   {

@@ -247,7 +247,9 @@
 }
 
 .site-work-link {
-  grid-column: 12 / 13;
+  grid-column: 11 / 13;
+  display: flex;
+  gap: 22px;
   justify-self: end;
 }
 
@@ -808,7 +810,7 @@
   }
 
   .site-identity {
-    grid-column: 1 / 8;
+    grid-column: 1 / 6;
   }
 
   .site-identity span,
@@ -817,12 +819,12 @@
   }
 
   .site-links {
-    grid-column: 8 / 11;
+    grid-column: 6 / 9;
     justify-content: flex-end;
   }
 
   .site-work-link {
-    grid-column: 11 / 13;
+    grid-column: 9 / 13;
   }
 
   .intro {
