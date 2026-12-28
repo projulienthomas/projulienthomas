@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Image, { type StaticImageData } from 'next/image'
 import Link from 'next/link'
+import type { SimpleIcon } from 'simple-icons'
+import { siApple, siGoogleplay } from 'simple-icons'
 import { EMAIL } from '../../data'
 import { SITE_NAME, WEBSITE_URL } from '@/lib/constants'
 import * as chooseYourTeam from '../../choose-your-team/shared'
@@ -171,10 +173,39 @@ const labelClassName =
 const smallLabelClassName =
   'text-muted-foreground font-[family-name:var(--font-geist-mono)] text-[11px] leading-5'
 
-function StoreLink({ store }: { store: Store }) {
+function StoreIcon({ icon }: { icon: SimpleIcon }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="h-4 w-4 shrink-0"
+      fill="currentColor"
+    >
+      <path d={icon.path} />
+    </svg>
+  )
+}
+
+const STORE_ICONS: Record<Store['name'], SimpleIcon> = {
+  'App Store': siApple,
+  'Google Play': siGoogleplay,
+}
+
+const storeButtonClassName =
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring'
+
+function StoreButton({ store }: { store: Store }) {
+  const icon = STORE_ICONS[store.name]
+
   if (!store.live) {
     return (
-      <span className="text-muted-foreground">{store.name} · coming soon</span>
+      <span
+        aria-disabled="true"
+        className={`${storeButtonClassName} border-border text-muted-foreground border`}
+      >
+        <StoreIcon icon={icon} />
+        {store.name} · coming soon
+      </span>
     )
   }
 
@@ -183,9 +214,14 @@ function StoreLink({ store }: { store: Store }) {
       href={store.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="editorial-underline text-muted-foreground hover:text-foreground"
+      className={
+        store.name === 'App Store'
+          ? `${storeButtonClassName} bg-foreground text-background hover:bg-foreground/85`
+          : `${storeButtonClassName} border-border text-foreground hover:bg-muted border`
+      }
     >
-      {store.name} <span aria-hidden="true">{ARROW_OUT}</span>
+      <StoreIcon icon={icon} />
+      {store.name}
     </a>
   )
 }
@@ -243,13 +279,15 @@ function AppRow({ app, index }: { app: CatalogApp; index: number }) {
             </li>
           ))}
         </ul>
-        <div className="mt-6 flex flex-wrap gap-x-7 gap-y-3 text-sm font-medium">
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm font-medium">
+          <div className="flex flex-wrap gap-2.5">
+            {app.stores.map((store) => (
+              <StoreButton key={store.name} store={store} />
+            ))}
+          </div>
           <Link href={app.href} className="editorial-underline">
             App page <span aria-hidden="true">→</span>
           </Link>
-          {app.stores.map((store) => (
-            <StoreLink key={store.name} store={store} />
-          ))}
         </div>
       </div>
     </li>
